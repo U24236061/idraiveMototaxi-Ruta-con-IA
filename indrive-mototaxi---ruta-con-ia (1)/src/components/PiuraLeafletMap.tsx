@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
+import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
+import iconUrl from 'leaflet/dist/images/marker-icon.png';
+import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
 import {
   MapContainer,
   Marker,
@@ -12,11 +15,7 @@ import {
 } from 'react-leaflet';
 import { ComputedRouteBundle, LatLngPoint } from '../types/app';
 
-// Fix Leaflet default marker icon paths for Vite + React
-const iconRetinaUrl = new URL('leaflet/dist/images/marker-icon-2x.png', import.meta.url).href;
-const iconUrl = new URL('leaflet/dist/images/marker-icon.png', import.meta.url).href;
-const shadowUrl = new URL('leaflet/dist/images/marker-shadow.png', import.meta.url).href;
-
+// Fix Leaflet default marker icon paths for Vite + React production builds
 L.Icon.Default.mergeOptions({
   iconRetinaUrl,
   iconUrl,
